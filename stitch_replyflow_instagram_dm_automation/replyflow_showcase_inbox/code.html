@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#c7c4d8","inverse-on-surface":"#f0f0f7","primary-container":"#6d4aff","on-tertiary-container":"#f2eeff","error-container":"#ffdad6","surface-dim":"#d9d9e0","surface-container-highest":"#e2e2e9","primary-fixed":"#e5deff","primary-fixed-dim":"#c9bfff","error":"#ba1a1a","on-secondary":"#ffffff","on-primary-container":"#f4eeff","tertiary-fixed":"#e4e0f5","surface-bright":"#f9f9ff","background":"#f9f9ff","on-surface":"#1a1b21","on-primary-fixed":"#1b0063","on-secondary-fixed":"#410002","surface-container-lowest":"#ffffff","secondary-fixed":"#ffdad6","on-surface-variant":"#484556","outline":"#797588","surface-variant":"#e2e2e9","on-tertiary":"#ffffff","inverse-primary":"#c9bfff","inverse-surface":"#2e3036","secondary-container":"#fc695c","secondary-fixed-dim":"#ffb4ab","secondary":"#ae3029","surface-container-high":"#e8e7ef","on-error":"#ffffff","surface-container-low":"#f3f3fa","surface":"#f9f9ff","on-tertiary-fixed":"#1b1a29","on-primary-fixed-variant":"#4500d8","on-background":"#1a1b21","surface-container":"#ededf4","on-tertiary-fixed-variant":"#464555","tertiary":"#555364","on-secondary-fixed-variant":"#8c1715","on-secondary-container":"#690005","on-error-container":"#93000a","outline-variant":"#c9c4d9","tertiary-container":"#6d6b7d","on-primary":"#ffffff","surface-tint":"#5d36ef","primary":"#5427e6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-md":"1rem","space-lg":"1.5rem","space-xs":"0.25rem","gutter":"1.5rem","gutter-sm":"1rem","margin":"2rem","space-xl":"2.5rem","margin-sm":"1rem"},"fontFamily":{"label-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"metric-lg":["Plus Jakarta Sans"],"metric-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"metric-lg":["28px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],"metric-md":["20px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.025em","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display":["40px",{"lineHeight":"48px","letterSpacing":"-0.025em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)] overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-sm"><img alt="ReplyFlow Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X4_sbUNvPapSiyaxGvye9DsvTil8qnZ_6fSygAVE8IvaelEHmGfMIv-x_cQ-2DK88s-31o18ut4hKKJQFeqXlyt1L7Nq3dFuRXikL7OKiTMDE-WUEU_pjMxKVfZiKuuydwebOlDssiyNAHN51Ol611EKSm9FmmX2AxdYBWQ6fTs16bFKNNLBYNFGTMwDx_N9baGD4BcKGupzoOSm7595T7GClVt6OwLcTRRRnLw00f7fD09ovoJUJe"/><span class="font-title-md text-title-md text-on-surface">ReplyFlow</span></div><span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">v2.4</span></div><div class="p-space-md flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-on-primary font-label-md text-label-md">SA</div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface">Studio Aanya</span><span class="font-label-sm text-label-sm text-on-surface-variant">Workspace</span></div></div><div class="flex items-center gap-space-xs"><span class="px-space-xs py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">PRO</span><span class="material-symbols-outlined text-outline text-lg">unfold_more</span></div></div><div class="p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container-high flex flex-col gap-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-[#15803d]"></span><span class="font-label-md text-label-md text-on-surface">@aanya.designs</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">48.2K</span></div><div class="flex items-center justify-between pt-1 border-t border-surface-container text-outline hover:text-on-surface transition-colors cursor-pointer"><span class="font-label-sm text-label-sm text-on-surface-variant">Switch account</span><span class="material-symbols-outlined text-sm">expand_more</span></div></div></div><nav class="flex flex-col px-space-md gap-1" data-active-classes="bg-primary-container text-on-primary-container font-label-md"><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">dashboard</span><span>Dashboard</span></div></a><a aria-current="page" class="flex items-center justify-between px-space-md py-2.5 rounded-lg transition-all bg-primary-container text-on-primary-container font-label-md" data-path="inbox" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">inbox</span><span>Inbox</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary font-label-sm text-label-sm">4</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="flows" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">schema</span><span>Flows</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="contacts-crm" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">contacts</span><span>Contacts CRM</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="broadcasts" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">podcasts</span><span>Broadcasts</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="growth-tools" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">trending_up</span><span>Growth Tools</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analytics" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">analytics</span><span>Analytics</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="team" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">group</span><span>Team</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">credit_card</span><span>Billing</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">settings</span><span>Settings</span></div></a></nav></div><div class="p-space-md flex flex-col gap-space-md"><div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Monthly Quota</span><span class="font-label-sm text-label-sm text-on-surface">42%</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 42%"></div></div><span class="font-label-sm text-label-sm text-on-surface">2,140 / 5,000 messages</span></div><div class="p-space-md rounded-xl bg-surface-container-high flex items-center justify-between"><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface">Pro Plan</span><a class="font-label-sm text-label-sm text-primary hover:underline" data-path="billing" href="#">Manage plan</a></div><span class="material-symbols-outlined text-primary text-xl">verified</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-md"><div class="w-full flex items-center gap-space-sm px-space-md py-2 rounded-lg bg-surface-container-low border border-surface-container-high text-on-surface-variant"><span class="material-symbols-outlined text-lg">search</span><span class="font-body-sm text-body-sm text-outline">Search or type ⌘K...</span></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-high"><span class="w-2 h-2 rounded-full bg-[#15803d]"></span><span class="font-label-sm text-label-sm text-on-surface">24h Window Active</span></div><div class="flex items-center bg-surface-container-low p-0.5 rounded-full border border-surface-container-high"><button class="px-space-sm py-1 rounded-full bg-surface-container-lowest shadow-sm font-label-sm text-label-sm text-on-surface" type="button">User</button><button class="px-space-sm py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">Admin (demo)</button></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span></button><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">help</span></button><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">light_mode</span></button><div class="flex items-center gap-space-sm pl-space-sm border-l border-surface-container"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4xaL6BrMXyv38J7JKsHFRT7kX7P76Ozc9keDy3IEs5ipsb4b_x4lu7DJviB4zbISy6KpDpWYdGVVWZr7CELtJwlufCjPegBlfKP0SFURT9megtJZGUaGfvfI1QlZcpnleRyAW0GXrZ1AnhsfXhpgj2j_5CWS0k6FN-37RoXBrkXbtnwWgkm8_hCudue-jlguh0yyHz3jkjO8PYinB2iLiejvEMjSFV7GsT1YRngAGMxovZl6eOE4"/><span class="hidden lg:inline-block font-label-md text-label-md text-on-surface">Aanya Sharma</span><span class="material-symbols-outlined text-outline text-lg">expand_more</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="h-[calc(100vh-4rem)] flex overflow-hidden bg-surface">
+<!-- PANEL 1: CONVERSATION LIST (340px) -->
+<section class="w-[340px] shrink-0 flex flex-col bg-surface-container-lowest shadow-sm z-10 overflow-hidden">
+<!-- Panel Header -->
+<div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-space-xs">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Inbox</h1>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">25 open</span>
+</div>
+<div class="flex items-center gap-1 px-space-xs py-1 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors cursor-pointer">
+<span class="w-1.5 h-1.5 rounded-full bg-[#15803d]"></span>
+<span class="font-label-sm text-label-sm">@aanya.designs</span>
+<span class="material-symbols-outlined text-sm text-outline">expand_more</span>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-lg pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-8 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container" placeholder="Search conversations..." type="text"/>
+<kbd class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant pointer-events-none">/</kbd>
+</div>
+<!-- Filter Chips Row (Scrollable) -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+<button class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm whitespace-nowrap shadow-sm">All (25)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap flex items-center gap-1">Unread <span class="w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px]">4</span></button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap">Mine (12)</button>
+<button class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm whitespace-nowrap flex items-center gap-1"><span class="material-symbols-outlined text-xs">person_alert</span> Needs Human (3)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap">Automated (18)</button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap">Closed</button>
+</div>
+</div>
+<!-- Conversations Scroll List -->
+<div class="flex-1 overflow-y-auto divide-y-0 p-space-xs flex flex-col gap-1">
+<!-- Row 1: Active/Selected (Priya Patel) -->
+<div class="p-space-sm rounded-xl bg-surface-container-low transition-all cursor-pointer relative shadow-sm">
+<div class="absolute left-1 top-3 bottom-3 w-1 bg-primary-container rounded-full"></div>
+<div class="flex items-start gap-space-sm pl-2">
+<!-- Instagram Avatar with active story ring -->
+<div class="relative shrink-0">
+<div class="p-0.5 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#8b5cf6]">
+<img class="w-10 h-10 rounded-full object-cover bg-surface-container" data-alt="Portrait photography of young creative Indian woman with modern minimalist aesthetics warm studio lighting subtle violet reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5SqsP_sKfGxaHNAND_TJrnOW1RpoYHAwK-ol9EQIGTA6SCjiDaTkeXbhFUDJd6IoWScGqW6tvjDgP2lSBDR8RB2Jdrmsz3kfaTgTa0tsNqPRCdQiMZUQIFO8E8UWYa61bl4Lx7JVZT9PsUklfd4C_jBW5Zk51XtVwh88kx9Ezd2OXZB51azN5N1vzIwmlkO-Ui7B-xtv1jI-Inm-KFykzwPVocK0QYLdNbYMpuf0AGVNl2vnxGq8"/>
+</div>
+<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-label-sm text-[9px] shadow-sm">2</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-title-md text-body-md text-on-surface truncate font-semibold">Priya Patel</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold shrink-0">4m ago</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline truncate">@priya.creatives</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Can you send the pricing guide for the mentorship program?</p>
+<!-- Badges & Indicators -->
+<div class="flex items-center justify-between mt-2 pt-1 gap-1">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d] font-label-sm text-[10px] flex items-center gap-0.5 font-medium">
+<span class="w-1 h-1 rounded-full bg-[#15803d]"></span>22h left
+                  </span>
+<span class="px-1.5 py-0.5 rounded-md bg-surface-container-high text-on-surface font-label-sm text-[10px] font-medium">Lead</span>
+<span class="flex items-center text-secondary-container" title="Needs Human Attention">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+</span>
+</div>
+<div class="shrink-0 flex items-center" title="Assigned to Aanya">
+<img class="w-4 h-4 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4xaL6BrMXyv38J7JKsHFRT7kX7P76Ozc9keDy3IEs5ipsb4b_x4lu7DJviB4zbISy6KpDpWYdGVVWZr7CELtJwlufCjPegBlfKP0SFURT9megtJZGUaGfvfI1QlZcpnleRyAW0GXrZ1AnhsfXhpgj2j_5CWS0k6FN-37RoXBrkXbtnwWgkm8_hCudue-jlguh0yyHz3jkjO8PYinB2iLiejvEMjSFV7GsT1YRngAGMxovZl6eOE4"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Marcus Vance -->
+<div class="p-space-sm rounded-xl hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="flex items-start gap-space-sm pl-2">
+<div class="relative shrink-0">
+<img class="w-10 h-10 rounded-full object-cover bg-surface-container" data-alt="Portrait photography of sleek modern male designer in dark room warm studio backlighting soft contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmJ7_75jPhWn3jcnl_cM01q7pGbBwfT7Ueb-O87mloeSjaQkmfJFHI9KxkXtle9pVnjsK5ki4luqJpG466Xq0R2gK9mL5PycyD12hJV1ZoEqLYqs0TwwTsw1z_mBw_ee3r5qF3ZfUud2oVoKZ8jxJ9W_la1acVtspyQOgH6wFAlG5QdEnPMHQw4jaqi-JI-U2qHfaZiKwzurm5-jnSCio5YUZOPAq3YPUBBJ2j1PgVuuRieoDblTc"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-title-md text-body-md text-on-surface truncate">Marcus Vance</span>
+<span class="font-label-sm text-label-sm text-outline shrink-0">18m ago</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline truncate">@marcus_v</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Shared your story: "Obsessed with these templates!"</p>
+<div class="flex items-center justify-between mt-2 pt-1 gap-1">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d] font-label-sm text-[10px] font-medium">14h left</span>
+<span class="px-1.5 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-medium">VIP</span>
+</div>
+<span class="material-symbols-outlined text-primary text-sm" title="Automation Active">smart_toy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Sneha Rao -->
+<div class="p-space-sm rounded-xl hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="flex items-start gap-space-sm pl-2">
+<div class="relative shrink-0">
+<img class="w-10 h-10 rounded-full object-cover bg-surface-container" data-alt="Close up photography of female artist with subtle paint marks on hand contemporary fashion lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzbNW7quhzkAiBPE4BcTkE9d50q36Ud4QKQCPbjdn5OtwNFA9_KXodvxC_x-LwAs1OxLyRjpB-fQQTEZ0E6O9_ieBlrD-nQdhdjoMRAvXUV92C76tptLoKn0PtiA0jbq7SQk0Yc-tRpgnSEInCJNo_YXmn2XgnJmu31IZZXG2yNZ-H-wRSWFG1IZxjFMDTJILL4acilQQw20t5xvZ3vKnFY7Dla5gVWN1lmzeY9dhBk_2HgpssI-Q"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-title-md text-body-md text-on-surface truncate">Sneha Rao</span>
+<span class="font-label-sm text-label-sm text-outline shrink-0">42m ago</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline truncate">@sneha_artistry</div>
+<p class="font-body-sm text-body-sm text-secondary truncate mt-0.5 font-medium">Payment failed on Razorpay checkout link...</p>
+<div class="flex items-center justify-between mt-2 pt-1 gap-1">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded-full bg-[#fef3c7] text-[#92400e] font-label-sm text-[10px] font-medium flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b] animate-ping"></span>2h left
+                  </span>
+<span class="px-1.5 py-0.5 rounded-md bg-error-container text-on-error-container font-label-sm text-[10px] font-medium">Support</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-sm">support_agent</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 4: Liam Chen -->
+<div class="p-space-sm rounded-xl hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="flex items-start gap-space-sm pl-2">
+<div class="relative shrink-0">
+<img class="w-10 h-10 rounded-full object-cover bg-surface-container" data-alt="Natural candid portrait of East Asian creative media producer in coffee shop bright diffused daytime light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkbkaUsWq8z-fv4K_UsIqJPybY98JjfP0zZg4ENOGv2BIQI3k6ejRbnFBEEnAHqb6gAHuRzd516GtaErdhSiJDzV_yzSk6G9jqcbOR3USsewEzwaP_0dOUaDw6SycGqWctoWRwsPuJwFDXM5Ky_rzV-XMFumeT7mN0f8JaF-DFGZZhs1jNvY0ywiYMPd2tBsO9kFkdU7mP8XnchH3XmZFPQDPWgrFUA1xOiDWWUhoNkhu1LS9NM14"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-title-md text-body-md text-on-surface truncate">Liam Chen</span>
+<span class="font-label-sm text-label-sm text-outline shrink-0">2h ago</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline truncate">@chen_media</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Triggered flow: Comment GUIDE → sent PDF download link</p>
+<div class="flex items-center justify-between mt-2 pt-1 gap-1">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-highest text-outline font-label-sm text-[10px] font-medium">Expired</span>
+<span class="px-1.5 py-0.5 rounded-md bg-surface-container-high text-on-surface font-label-sm text-[10px] font-medium">Customer</span>
+</div>
+<span class="material-symbols-outlined text-[#15803d] text-sm">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 5: Ananya Verma -->
+<div class="p-space-sm rounded-xl hover:bg-surface-container-low transition-all opacity-75 cursor-pointer">
+<div class="flex items-start gap-space-sm pl-2">
+<div class="relative shrink-0">
+<img class="w-10 h-10 rounded-full object-cover bg-surface-container" data-alt="Artistic portrait of Indian female stylist warm brown tones editorial photoshoot natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAmxI1ksdiepvL4nNjTs42O_HPX2zUU-3m8NPUjVAzffaALQMgu9ovibBONNsuVFcV02axHItASYzAOp4wcjpP87-WSYlD8aad9fu2t99022ACrvnxDz4ixE3MvEZ9nr2_O10rnZkTsI2Iw5i8794no4vrW1uTKW5EJjUJSrfZG9oI4nhGu7JLJ-6a8_UQ1XB-OmVGLdVyAtEubYLUj56RNCxMOChhpwzGujnRO7_sl8egTfI-aWU"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-title-md text-body-md text-on-surface truncate">Ananya Verma</span>
+<span class="font-label-sm text-label-sm text-outline shrink-0">5h ago</span>
+</div>
+<div class="font-label-sm text-label-sm text-outline truncate">@ananyastyle</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">Thanks so much! Exactly what I needed.</p>
+<div class="flex items-center justify-between mt-2 pt-1 gap-1">
+<span class="px-1.5 py-0.5 rounded-md bg-surface-container-high text-outline font-label-sm text-[10px] font-medium">Closed</span>
+<span class="material-symbols-outlined text-outline text-sm">archive</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PANEL 2: ACTIVE CHAT THREAD (Fluid Center) -->
+<section class="flex-1 flex flex-col bg-surface overflow-hidden">
+<!-- Active Chat Top Navigation Header -->
+<div class="h-16 px-space-md flex items-center justify-between bg-surface-container-lowest shadow-sm z-20">
+<!-- Contact Meta Header -->
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="p-0.5 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#8b5cf6] shrink-0">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Priya Patel portrait creator avatar in bright modern studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI16Q52W2mtevOvLZgiGAUbAUGSIdOJ0m_MTs7tsGp45gFp_iVNzNxCYGPo8AHaMbmhS-J-vvAJORAddrkXfM8iusspyE-gTRVzDm19GR0tWz_HHI23uykbzLKS_63OWg9rhCikoFvG1Yw1ZWxAvG3LZOCwURGsN1pre3A9Iw1UBCT1z3hV8wbZzHyY7OSeZDjMRN3EYCJe52K22HWM-EjAz5VV3XdDTIqivcRWgAW6dUVCmYfeQE"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-title-md text-on-surface font-semibold truncate">Priya Patel</span>
+<span class="font-label-sm text-label-sm text-outline">@priya.creatives</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-label-sm text-[10px] text-on-surface-variant">24.5K</span>
+</div>
+<!-- Policy Hint Badge -->
+<div class="flex items-center gap-1 mt-0.5 group relative cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-[#15803d]"></span>
+<span class="font-label-sm text-[11px] text-[#15803d] font-medium">Window open (21h 56m remaining)</span>
+<span class="material-symbols-outlined text-xs text-outline">info</span>
+<!-- Hover Policy Hint Popover -->
+<div class="absolute left-0 top-5 hidden group-hover:flex flex-col w-64 p-space-sm bg-inverse-surface text-inverse-on-surface rounded-lg shadow-xl z-50 text-[11px]">
+<span class="font-semibold text-primary-fixed">Instagram 24-Hour Policy Window</span>
+<p class="mt-1 leading-normal text-surface-variant font-normal">You can send automated and promotional messages freely within 24 hours of customer engagement. Meta Graph API compliance active.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Thread Actions Bar -->
+<div class="flex items-center gap-1.5 shrink-0">
+<!-- Assignee Dropdown -->
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+<img class="w-4 h-4 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4xaL6BrMXyv38J7JKsHFRT7kX7P76Ozc9keDy3IEs5ipsb4b_x4lu7DJviB4zbISy6KpDpWYdGVVWZr7CELtJwlufCjPegBlfKP0SFURT9megtJZGUaGfvfI1QlZcpnleRyAW0GXrZ1AnhsfXhpgj2j_5CWS0k6FN-37RoXBrkXbtnwWgkm8_hCudue-jlguh0yyHz3jkjO8PYinB2iLiejvEMjSFV7GsT1YRngAGMxovZl6eOE4"/>
+<span>Aanya S.</span>
+<span class="material-symbols-outlined text-sm text-outline">expand_more</span>
+</button>
+<!-- Status Dropdown -->
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">
+<span class="w-2 h-2 rounded-full bg-[#15803d]"></span>
+<span>Open</span>
+<span class="material-symbols-outlined text-sm text-outline">expand_more</span>
+</button>
+<!-- Pause Automation -->
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-fixed-dim font-label-sm text-label-sm transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">pause_circle</span>
+<span>Pause Bot</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base">local_offer</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Chat Thread Messages Area -->
+<div class="flex-1 overflow-y-auto p-space-lg flex flex-col gap-space-md">
+<!-- Date Divider -->
+<div class="flex items-center justify-center my-1">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-[11px] text-outline font-medium">Today, Oct 24</span>
+</div>
+<!-- Inbound User Trigger Event (Comment on Reel) -->
+<div class="flex items-center justify-center">
+<div class="flex items-center gap-2 px-space-md py-1.5 rounded-full bg-surface-container-high shadow-sm text-on-surface">
+<span class="material-symbols-outlined text-sm text-primary">movie</span>
+<span class="font-body-sm text-[12px]">Commented on <strong>Reel #104</strong>: <span class="text-primary font-semibold">"GUIDE please!"</span></span>
+<span class="font-label-sm text-[10px] text-outline">10:10 AM</span>
+</div>
+</div>
+<!-- Outbound Bot Automation Message -->
+<div class="flex flex-col items-end gap-1 max-w-lg self-end">
+<div class="flex items-center gap-1 font-label-sm text-[11px] text-outline mr-1">
+<span class="material-symbols-outlined text-xs text-primary">smart_toy</span>
+<span class="text-primary font-medium">Comment GUIDE Flow</span>
+<span>• 10:10 AM</span>
+</div>
+<div class="p-space-md rounded-2xl rounded-tr-xs bg-primary-container text-on-primary-container shadow-sm space-y-2">
+<p class="font-body-md text-body-sm text-on-primary-container leading-relaxed">
+              Hey Priya! ✨ Here is your free 2025 Instagram Growth Playbook:
+            </p>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest/15 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-lg text-primary-fixed">menu_book</span>
+<span class="font-label-sm text-body-sm truncate text-white">replyflow.com/guide/aanya</span>
+</div>
+<span class="material-symbols-outlined text-sm text-primary-fixed">open_in_new</span>
+</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-[10px] text-outline mr-1">
+<span class="material-symbols-outlined text-sm text-[#15803d]">done_all</span>
+<span>Delivered via IG Direct</span>
+</div>
+</div>
+<!-- Inbound User Reply -->
+<div class="flex flex-col items-start gap-1 max-w-lg self-start">
+<div class="flex items-center gap-1 font-label-sm text-[11px] text-outline ml-1">
+<span class="font-semibold text-on-surface">Priya Patel</span>
+<span>• 10:14 AM</span>
+</div>
+<div class="p-space-md rounded-2xl rounded-tl-xs bg-surface-container-low text-on-surface shadow-sm">
+<p class="font-body-md text-body-sm leading-relaxed">
+              Thank you! Just went through page 4. Do you also do 1:1 strategy audits or team training?
+            </p>
+</div>
+</div>
+<!-- Internal Team Note Card (Yellow/Warm tint) -->
+<div class="w-full max-w-xl mx-auto my-1 p-space-sm rounded-xl bg-[#fef9c3] text-[#713f12] shadow-sm flex items-start gap-space-sm">
+<div class="p-1 rounded-md bg-[#fef08a] shrink-0 text-[#854d0e]">
+<span class="material-symbols-outlined text-base">lock</span>
+</div>
+<div class="flex-1 text-[12px] leading-snug">
+<div class="flex items-center justify-between">
+<span class="font-bold text-[#854d0e]">Internal Team Note • Aanya Sharma</span>
+<span class="font-label-sm text-[10px] text-[#a16207]">10m ago</span>
+</div>
+<p class="mt-0.5 text-[#713f12]">Qualified high-ticket lead. Mention our Agency tier ₹24,999/mo and link the private Cal booking link.</p>
+</div>
+</div>
+<!-- Live Typing Indicator -->
+<div class="flex items-center gap-2 self-start pl-1 py-1">
+<div class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-bounce"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:0.2s]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:0.4s]"></span>
+<span class="ml-1 text-on-surface-variant font-medium">Priya is typing...</span>
+</div>
+</div>
+</div>
+<!-- Thread Composer -->
+<div class="p-space-md bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs z-10">
+<!-- Composer Switcher Tabs -->
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-1 bg-surface-container-low p-0.5 rounded-lg">
+<button class="px-space-sm py-1 rounded-md bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">chat</span>
+              Direct Message
+            </button>
+<button class="px-space-sm py-1 rounded-md hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">lock</span>
+              Private Note
+            </button>
+</div>
+<div class="flex items-center gap-1.5 text-outline text-[11px]">
+<span class="material-symbols-outlined text-sm text-outline">verified</span>
+<span class="font-label-sm">Official IG Graph API</span>
+</div>
+</div>
+<!-- Textarea input -->
+<div class="relative bg-surface-container-low rounded-xl p-space-sm focus-within:bg-surface-container transition-all">
+<textarea class="w-full bg-transparent resize-none font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none" placeholder="Reply to Priya Patel... Type / for saved quick replies" rows="2"></textarea>
+<!-- Quick Action Toolbar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1">
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Insert Emoji">
+<span class="material-symbols-outlined text-lg">mood</span>
+</button>
+<button class="p-1 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Attach Media">
+<span class="material-symbols-outlined text-lg">image</span>
+</button>
+<div class="h-4 w-px bg-surface-container-highest mx-1"></div>
+<!-- Saved Reply Chips -->
+<div class="flex items-center gap-1">
+<button class="px-2 py-0.5 rounded-md bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-sm text-[11px] transition-colors">/pricing</button>
+<button class="px-2 py-0.5 rounded-md bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-sm text-[11px] transition-colors">/calendar</button>
+<button class="px-2 py-0.5 rounded-md bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-sm text-[11px] transition-colors">/guide</button>
+</div>
+</div>
+<!-- Send Button -->
+<button class="h-8 px-space-md rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-sm text-label-sm font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+<span>Send</span>
+<span class="text-[10px] text-on-primary-container/75">⌘↵</span>
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- PANEL 3: CONTACT DETAILS & CRM SIDEBAR (320px) -->
+<aside class="w-[320px] shrink-0 flex flex-col bg-surface-container-lowest shadow-sm z-10 overflow-y-auto">
+<!-- Profile Header -->
+<div class="p-space-lg flex flex-col items-center text-center bg-surface-container-low/50">
+<div class="relative mb-2">
+<div class="p-1 rounded-full bg-gradient-to-tr from-[#f59e0b] via-[#ec4899] to-[#8b5cf6]">
+<img class="w-16 h-16 rounded-full object-cover bg-surface-container" data-alt="Priya Patel professional creator portrait Mumbai studio lighting aesthetic warm tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgsiPvCkVubYp4ekSQV1XslHY_RnhNZMMhpzZw9hq2fKPSAhDETJq-LzBHAs2SVPSJYkL1pLyOmKtd_LeMyIlcgd-H6oG1nRv1FBNo4zoZUiawiboSPlM2oQ4TEb7W73cRVWvohjROo6SgkilmyJqZ3EWpJZXzudjcA8jryJ2W0nsAo19Lxv_1XnYhPF4jkjm6tGWZ-nIikXVsTEL6lHX-lzNtgqbXRyMrWnhnofxR8YsSmrxqmf8"/>
+</div>
+<span class="absolute bottom-0 right-1 w-4 h-4 rounded-full bg-[#15803d] ring-2 ring-white" title="Active Instagram window"></span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Priya Patel</h2>
+<span class="font-label-sm text-label-sm text-primary font-semibold">@priya.creatives</span>
+<div class="flex items-center gap-1 text-outline font-body-sm text-[12px] mt-0.5">
+<span class="material-symbols-outlined text-xs">location_on</span>
+<span>Mumbai, India</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-2 line-clamp-2 px-2">
+          Content Strategist &amp; Agency Founder. Helping DTC brands scale visual storytelling.
+        </p>
+<!-- Quick Action Buttons -->
+<div class="grid grid-cols-3 gap-2 w-full mt-space-md">
+<button class="h-8 rounded-lg bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim font-label-sm text-[11px] font-semibold flex items-center justify-center gap-1 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-sm">chat</span> DM
+          </button>
+<button class="h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm text-primary">play_arrow</span> Flow
+          </button>
+<button class="h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">person_add</span> Assign
+          </button>
+</div>
+</div>
+<!-- Content Sections -->
+<div class="p-space-md flex flex-col gap-space-lg">
+<!-- Instagram Metadata Card -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-sm text-[11px] text-outline font-semibold uppercase tracking-wider">IG Profile Data</span>
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[12px]">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-outline">Followers</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">24.5K</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-outline">Following</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">412</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-outline">Account Type</span>
+<span class="font-semibold text-on-surface">Creator</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-outline">Follows You</span>
+<span class="font-semibold text-[#15803d] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">check_small</span> Yes
+              </span>
+</div>
+</div>
+</div>
+<!-- Tags Management -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-outline font-semibold uppercase tracking-wider">Segment Tags</span>
+<button class="font-label-sm text-[11px] text-primary hover:underline font-semibold">+ Add Tag</button>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-[11px] flex items-center gap-1 font-medium">
+              Lead <span class="material-symbols-outlined text-xs cursor-pointer hover:text-error">close</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[11px] flex items-center gap-1 font-medium">
+              Agency Owner <span class="material-symbols-outlined text-xs cursor-pointer hover:text-error">close</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[11px] flex items-center gap-1 font-medium">
+              High Intent <span class="material-symbols-outlined text-xs cursor-pointer hover:text-error">close</span>
+</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-[11px] flex items-center gap-1 font-medium">
+              Mentorship <span class="material-symbols-outlined text-xs cursor-pointer hover:text-error">close</span>
+</span>
+</div>
+</div>
+<!-- Custom CRM Fields -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-outline font-semibold uppercase tracking-wider">CRM Attributes</span>
+<span class="material-symbols-outlined text-sm text-outline cursor-pointer hover:text-on-surface">edit</span>
+</div>
+<div class="flex flex-col gap-2 p-space-sm rounded-xl bg-surface-container-low text-[12px]">
+<div class="flex items-center justify-between py-0.5">
+<span class="font-label-sm text-outline">Email</span>
+<span class="font-medium text-on-surface hover:text-primary cursor-pointer truncate max-w-[170px]">priya@creativestudio.in</span>
+</div>
+<div class="flex items-center justify-between py-0.5">
+<span class="font-label-sm text-outline">Phone</span>
+<span class="font-medium text-on-surface">+91 98201 44892</span>
+</div>
+<div class="flex items-center justify-between py-0.5">
+<span class="font-label-sm text-outline">City</span>
+<span class="font-medium text-on-surface">Mumbai</span>
+</div>
+<div class="flex items-center justify-between py-0.5">
+<span class="font-label-sm text-outline">Budget</span>
+<span class="font-medium text-[#15803d] bg-[#dcfce7] px-1.5 py-0.5 rounded">₹25,000 - ₹50,000</span>
+</div>
+<div class="flex items-center justify-between py-0.5">
+<span class="font-label-sm text-outline">Interest</span>
+<span class="font-medium text-on-surface text-right truncate max-w-[150px]">1:1 Agency Mentorship</span>
+</div>
+</div>
+</div>
+<!-- Active Flow Runs -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-[11px] text-outline font-semibold uppercase tracking-wider">Active Flow Runs</span>
+<div class="flex flex-col gap-2">
+<!-- Completed Flow -->
+<div class="p-space-xs px-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-sm text-[#15803d]">check_circle</span>
+<span class="font-label-sm text-[12px] text-on-surface truncate">Comment GUIDE → send PDF</span>
+</div>
+<span class="font-label-sm text-[10px] text-outline shrink-0">Done</span>
+</div>
+<!-- In Progress / Handoff Flow -->
+<div class="p-space-xs px-space-sm rounded-lg bg-secondary-fixed/50 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-sm text-secondary">smart_toy</span>
+<span class="font-label-sm text-[12px] font-semibold text-on-secondary-fixed truncate">Lead Qualification Bot</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-secondary text-on-secondary font-label-sm text-[9px]">Handoff</span>
+</div>
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-on-secondary-fixed/80">Human intervention requested</span>
+<button class="px-2 py-0.5 rounded bg-surface-container-lowest text-secondary font-semibold hover:bg-secondary-fixed transition-colors">Stop Flow</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Timeline -->
+<div class="flex flex-col gap-space-xs pb-space-lg">
+<span class="font-label-sm text-[11px] text-outline font-semibold uppercase tracking-wider">Live Activity</span>
+<div class="relative pl-4 space-y-3 before:absolute before:left-1.5 before:top-1.5 before:bottom-1.5 before:w-0.5 before:bg-surface-container-high">
+<div class="relative flex flex-col">
+<span class="absolute -left-4 top-1 w-2 h-2 rounded-full bg-primary ring-2 ring-surface-container-lowest"></span>
+<span class="font-label-sm text-[11px] text-on-surface font-semibold">10:14 AM: Replied in DM</span>
+<span class="font-label-sm text-[10px] text-outline">Asked about 1:1 strategy pricing</span>
+</div>
+<div class="relative flex flex-col">
+<span class="absolute -left-4 top-1 w-2 h-2 rounded-full bg-surface-container-highest ring-2 ring-surface-container-lowest"></span>
+<span class="font-label-sm text-[11px] text-on-surface">10:12 AM: Tag 'Lead' assigned</span>
+<span class="font-label-sm text-[10px] text-outline">Rule: Keyword Intent Trigger</span>
+</div>
+<div class="relative flex flex-col">
+<span class="absolute -left-4 top-1 w-2 h-2 rounded-full bg-surface-container-highest ring-2 ring-surface-container-lowest"></span>
+<span class="font-label-sm text-[11px] text-on-surface">10:10 AM: Commented 'GUIDE' on Reel #104</span>
+<span class="font-label-sm text-[10px] text-outline">Organic viral reel engagement</span>
+</div>
+<div class="relative flex flex-col">
+<span class="absolute -left-4 top-1 w-2 h-2 rounded-full bg-[#15803d] ring-2 ring-surface-container-lowest"></span>
+<span class="font-label-sm text-[11px] text-on-surface">10:10 AM: Flow 'Comment GUIDE' triggered</span>
+<span class="font-label-sm text-[10px] text-outline">Auto-sent playbook link to inbox</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#c7c4d8","inverse-on-surface":"#f0f0f7","primary-container":"#6d4aff","on-tertiary-container":"#f2eeff","error-container":"#ffdad6","surface-dim":"#d9d9e0","surface-container-highest":"#e2e2e9","primary-fixed":"#e5deff","primary-fixed-dim":"#c9bfff","error":"#ba1a1a","on-secondary":"#ffffff","on-primary-container":"#f4eeff","tertiary-fixed":"#e4e0f5","surface-bright":"#f9f9ff","background":"#f9f9ff","on-surface":"#1a1b21","on-primary-fixed":"#1b0063","on-secondary-fixed":"#410002","surface-container-lowest":"#ffffff","secondary-fixed":"#ffdad6","on-surface-variant":"#484556","outline":"#797588","surface-variant":"#e2e2e9","on-tertiary":"#ffffff","inverse-primary":"#c9bfff","inverse-surface":"#2e3036","secondary-container":"#fc695c","secondary-fixed-dim":"#ffb4ab","secondary":"#ae3029","surface-container-high":"#e8e7ef","on-error":"#ffffff","surface-container-low":"#f3f3fa","surface":"#f9f9ff","on-tertiary-fixed":"#1b1a29","on-primary-fixed-variant":"#4500d8","on-background":"#1a1b21","surface-container":"#ededf4","on-tertiary-fixed-variant":"#464555","tertiary":"#555364","on-secondary-fixed-variant":"#8c1715","on-secondary-container":"#690005","on-error-container":"#93000a","outline-variant":"#c9c4d9","tertiary-container":"#6d6b7d","on-primary":"#ffffff","surface-tint":"#5d36ef","primary":"#5427e6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-md":"1rem","space-lg":"1.5rem","space-xs":"0.25rem","gutter":"1.5rem","gutter-sm":"1rem","margin":"2rem","space-xl":"2.5rem","margin-sm":"1rem"},"fontFamily":{"label-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"metric-lg":["Plus Jakarta Sans"],"metric-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"metric-lg":["28px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],"metric-md":["20px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.025em","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display":["40px",{"lineHeight":"48px","letterSpacing":"-0.025em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)] overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-sm"><img alt="ReplyFlow Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X4_sbUNvPapSiyaxGvye9DsvTil8qnZ_6fSygAVE8IvaelEHmGfMIv-x_cQ-2DK88s-31o18ut4hKKJQFeqXlyt1L7Nq3dFuRXikL7OKiTMDE-WUEU_pjMxKVfZiKuuydwebOlDssiyNAHN51Ol611EKSm9FmmX2AxdYBWQ6fTs16bFKNNLBYNFGTMwDx_N9baGD4BcKGupzoOSm7595T7GClVt6OwLcTRRRnLw00f7fD09ovoJUJe"/><span class="font-title-md text-title-md text-on-surface">ReplyFlow</span></div><span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">v2.4</span></div><div class="p-space-md flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-on-primary font-label-md text-label-md">SA</div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface">Studio Aanya</span><span class="font-label-sm text-label-sm text-on-surface-variant">Workspace</span></div></div><div class="flex items-center gap-space-xs"><span class="px-space-xs py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">PRO</span><span class="material-symbols-outlined text-outline text-lg">unfold_more</span></div></div><div class="p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container-high flex flex-col gap-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-[#15803d]"></span><span class="font-label-md text-label-md text-on-surface">@aanya.designs</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">48.2K</span></div><div class="flex items-center justify-between pt-1 border-t border-surface-container text-outline hover:text-on-surface transition-colors cursor-pointer"><span class="font-label-sm text-label-sm text-on-surface-variant">Switch account</span><span class="material-symbols-outlined text-sm">expand_more</span></div></div></div><nav class="flex flex-col px-space-md gap-1" data-active-classes="bg-primary-container text-on-primary-container font-label-md"><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">dashboard</span><span>Dashboard</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="inbox" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">inbox</span><span>Inbox</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary font-label-sm text-label-sm">4</span></a><a aria-current="page" class="flex items-center justify-between px-space-md py-2.5 rounded-lg transition-all bg-primary-container text-on-primary-container font-label-md" data-path="flows" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">schema</span><span>Flows</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="contacts-crm" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">contacts</span><span>Contacts CRM</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="broadcasts" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">podcasts</span><span>Broadcasts</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="growth-tools" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">trending_up</span><span>Growth Tools</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analytics" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">analytics</span><span>Analytics</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="team" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">group</span><span>Team</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="billing" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">credit_card</span><span>Billing</span></div></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-xl">settings</span><span>Settings</span></div></a></nav></div><div class="p-space-md flex flex-col gap-space-md"><div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Monthly Quota</span><span class="font-label-sm text-label-sm text-on-surface">42%</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 42%"></div></div><span class="font-label-sm text-label-sm text-on-surface">2,140 / 5,000 messages</span></div><div class="p-space-md rounded-xl bg-surface-container-high flex items-center justify-between"><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface">Pro Plan</span><a class="font-label-sm text-label-sm text-primary hover:underline" data-path="billing" href="#">Manage plan</a></div><span class="material-symbols-outlined text-primary text-xl">verified</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-md"><div class="w-full flex items-center gap-space-sm px-space-md py-2 rounded-lg bg-surface-container-low border border-surface-container-high text-on-surface-variant"><span class="material-symbols-outlined text-lg">search</span><span class="font-body-sm text-body-sm text-outline">Search or type ⌘K...</span></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-high"><span class="w-2 h-2 rounded-full bg-[#15803d]"></span><span class="font-label-sm text-label-sm text-on-surface">24h Window Active</span></div><div class="flex items-center bg-surface-container-low p-0.5 rounded-full border border-surface-container-high"><button class="px-space-sm py-1 rounded-full bg-surface-container-lowest shadow-sm font-label-sm text-label-sm text-on-surface" type="button">User</button><button class="px-space-sm py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">Admin (demo)</button></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span></button><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">help</span></button><button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-xl">light_mode</span></button><div class="flex items-center gap-space-sm pl-space-sm border-l border-surface-container"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4xaL6BrMXyv38J7JKsHFRT7kX7P76Ozc9keDy3IEs5ipsb4b_x4lu7DJviB4zbISy6KpDpWYdGVVWZr7CELtJwlufCjPegBlfKP0SFURT9megtJZGUaGfvfI1QlZcpnleRyAW0GXrZ1AnhsfXhpgj2j_5CWS0k6FN-37RoXBrkXbtnwWgkm8_hCudue-jlguh0yyHz3jkjO8PYinB2iLiejvEMjSFV7GsT1YRngAGMxovZl6eOE4"/><span class="hidden lg:inline-block font-label-md text-label-md text-on-surface">Aanya Sharma</span><span class="material-symbols-outlined text-outline text-lg">expand_more</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full h-[calc(100vh-4rem)] overflow-hidden bg-surface relative">
+<!-- Builder Sub-Header / Control Strip -->
+<header class="w-full h-14 bg-surface-container-lowest px-space-md flex items-center justify-between z-30 shrink-0 shadow-sm">
+<!-- Left: Navigation & Flow Identity -->
+<div class="flex items-center gap-space-md min-w-0">
+<a class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors flex items-center justify-center" data-path="flows" href="#">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</a>
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="flex items-center gap-1.5 group cursor-pointer px-2 py-1 rounded-lg hover:bg-surface-container-low transition-colors">
+<input class="bg-transparent font-title-md text-title-md text-on-surface font-semibold focus:outline-none focus:bg-surface-container px-1 py-0.5 rounded cursor-pointer w-72 lg:w-96 truncate" type="text" value="Comment GUIDE → Public Reply &amp; DM Lead Capture"/>
+<span class="material-symbols-outlined text-outline text-base group-hover:text-primary transition-colors">edit</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low">
+<span class="w-2 h-2 rounded-full bg-[#15803d] animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Live</span>
+</div>
+</div>
+</div>
+<!-- Center: Autosave & Sandbox Testing -->
+<div class="hidden md:flex items-center gap-space-md">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-base text-[#15803d]">check_circle</span>
+<span>Saved 4s ago</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-base text-primary">smartphone</span>
+<span>Test in DM Sandbox</span>
+</button>
+</div>
+<!-- Right: Version History & Publish CTA -->
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-base text-outline">history</span>
+<span>v1.4</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-[#4318c7] text-on-primary font-label-md text-label-md shadow-sm transition-all transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span>Validate &amp; Publish</span>
+</button>
+</div>
+</header>
+<!-- Flow Studio Tri-Pane Body -->
+<div class="flex-1 flex relative overflow-hidden">
+<!-- Left Pane: Component Node Palette -->
+<aside class="w-72 bg-surface-container-lowest flex flex-col z-20 shrink-0 shadow-sm transition-all duration-300">
+<!-- Search Input -->
+<div class="p-space-md">
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-lg text-outline">search</span>
+<input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder-outline focus:outline-none w-full" placeholder="Search nodes..." type="text"/>
+</div>
+</div>
+<!-- Scrollable Node List -->
+<div class="flex-1 overflow-y-auto px-space-md pb-space-lg flex flex-col gap-space-lg">
+<!-- Group 1: Triggers -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Triggers</span>
+<span class="font-label-sm text-label-sm text-outline">4</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-primary-fixed text-on-primary-fixed cursor-pointer transition-all shadow-sm">
+<div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-base">forum</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold">Post / Reel Comment</span>
+<span class="font-label-sm text-label-sm opacity-80">Auto-reply &amp; send DM</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-base">mark_chat_unread</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">DM Keyword</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Inbound DM phrase</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-base">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">Story Mention / Reply</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">React to story tags</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-base">link</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">ig.me Referral Link</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Direct chat deep-links</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 2: Messages -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Messages</span>
+<span class="font-label-sm text-label-sm text-outline">5</span>
+</div>
+<div class="grid grid-cols-1 gap-1.5">
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">chat_bubble</span>
+</div>
+<span class="font-label-md text-label-md">Send DM Text</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">photo_library</span>
+</div>
+<span class="font-label-md text-label-md">Image / Reel Video</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">view_carousel</span>
+</div>
+<span class="font-label-md text-label-md">Product Carousel</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-base">touch_app</span>
+</div>
+<span class="font-label-md text-label-md">Quick Reply Options</span>
+</div>
+</div>
+</div>
+<!-- Group 3: Logic & Flow -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Logic &amp; Flow</span>
+<span class="font-label-sm text-label-sm text-outline">4</span>
+</div>
+<div class="grid grid-cols-1 gap-1.5">
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-[#2563eb]">
+<span class="material-symbols-outlined text-base">contact_mail</span>
+</div>
+<span class="font-label-md text-label-md">Ask Question (Lead Info)</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-[#2563eb]">
+<span class="material-symbols-outlined text-base">alt_route</span>
+</div>
+<span class="font-label-md text-label-md">Condition (If/Else)</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-[#2563eb]">
+<span class="material-symbols-outlined text-base">schedule</span>
+</div>
+<span class="font-label-md text-label-md">Smart Delay</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-[#2563eb]">
+<span class="material-symbols-outlined text-base">call_split</span>
+</div>
+<span class="font-label-md text-label-md">A/B Traffic Split</span>
+</div>
+</div>
+</div>
+<!-- Group 4: CRM Actions -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">CRM &amp; Integrations</span>
+<span class="font-label-sm text-label-sm text-outline">4</span>
+</div>
+<div class="grid grid-cols-1 gap-1.5">
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-base">sell</span>
+</div>
+<span class="font-label-md text-label-md">Add / Remove Tag</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-base">support_agent</span>
+</div>
+<span class="font-label-md text-label-md">Live Agent Hand-off</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer transition-colors">
+<div class="w-7 h-7 rounded-md bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-base">webhook</span>
+</div>
+<span class="font-label-md text-label-md">Zapier / Webhook</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Canvas Workspace -->
+<main class="flex-1 relative bg-surface-bright overflow-hidden select-none cursor-grab active:cursor-grabbing" id="canvas-workspace">
+<!-- SVG Dot Grid Pattern -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-40" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="24" id="dot-grid" patternunits="userSpaceOnUse" width="24">
+<circle cx="2" cy="2" fill="#797588" opacity="0.3" r="1.5"></circle>
+</pattern>
+</defs>
+<rect fill="url(#dot-grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Connection Bezier SVGs Layer -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" style="overflow: visible;">
+<!-- Glow shadows on active wires -->
+<defs>
+<lineargradient id="violetGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#5427e6"></stop>
+<stop offset="100%" stop-color="#6d4aff"></stop>
+</lineargradient>
+</defs>
+<!-- Wire 1: Node 1 (Trigger) to Node 2 (Public Comment Reply) -->
+<path d="M 320 160 C 370 160, 390 160, 440 160" fill="none" stroke="#6d4aff" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="440" cy="160" fill="#6d4aff" r="4"></circle>
+<!-- Wire 2: Node 2 to Node 3 (Send DM) -->
+<path d="M 720 160 C 760 160, 770 240, 810 240" fill="none" stroke="#6d4aff" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="810" cy="240" fill="#6d4aff" r="4"></circle>
+<!-- Wire 3: Node 3 Branch A (Personal Brand) to Node 4 (Ask Question) -->
+<path d="M 1090 220 C 1140 220, 1150 140, 1200 140" fill="none" stroke="#2563eb" stroke-dasharray="6 4" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="1200" cy="140" fill="#2563eb" r="4"></circle>
+<!-- Wire 4: Node 3 Branch B (Agency Work) to Node 5 (Add Tag & Resource) -->
+<path d="M 1090 280 C 1140 280, 1150 380, 1200 380" fill="none" stroke="#fc695c" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="1200" cy="380" fill="#fc695c" r="4"></circle>
+</svg>
+<!-- Canvas Interactive Node Layer -->
+<div class="relative w-full h-full z-10">
+<!-- NODE 1: Trigger (Selected State) -->
+<div class="absolute left-10 top-16 w-72 rounded-xl bg-surface-container-lowest shadow-md transition-all ring-2 ring-primary">
+<!-- Top Tag & Type -->
+<div class="h-2 w-full bg-primary rounded-t-xl"></div>
+<div class="p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">forum</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Comment Trigger</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary text-on-primary font-medium">Active</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-xs text-primary">movie</span>
+<span class="truncate font-semibold">2025 Growth Secrets</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span>Keyword:</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-bold">"GUIDE"</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline">Meta Graph v20.0</span>
+<span class="material-symbols-outlined text-base text-outline hover:text-on-surface cursor-pointer">more_horiz</span>
+</div>
+</div>
+<!-- Port Connector Output -->
+<div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center cursor-crosshair">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+</div>
+<!-- NODE 2: Public Comment Reply -->
+<div class="absolute left-[440px] top-16 w-72 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all">
+<div class="h-2 w-full bg-[#15803d] rounded-t-xl"></div>
+<!-- Port Connector Input -->
+<div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-[#15803d]"></div>
+</div>
+<div class="p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-[#dcfce7] text-[#15803d] flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">reply_all</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Public Comment Reply</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 variants</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Random Rotation</span>
+<p class="font-body-sm text-body-sm text-on-surface italic line-clamp-2">"Sent to your DMs! Check inbox 📩"</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-[#15803d]">
+<span class="material-symbols-outlined text-xs">thumb_up</span>
+<span>Auto-like enabled</span>
+</div>
+<span class="material-symbols-outlined text-base text-outline hover:text-on-surface cursor-pointer">settings</span>
+</div>
+</div>
+<!-- Port Connector Output -->
+<div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center cursor-crosshair">
+<div class="w-3 h-3 rounded-full bg-[#15803d]"></div>
+</div>
+</div>
+<!-- NODE 3: Send DM with Quick Replies -->
+<div class="absolute left-[810px] top-32 w-72 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all">
+<div class="h-2 w-full bg-primary-container rounded-t-xl"></div>
+<!-- Port Connector Input -->
+<div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+</div>
+<div class="p-space-md flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">send</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Send Instagram DM</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-label-sm text-label-sm">24h Safe</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm">
+              Hey <span class="bg-primary-fixed text-primary px-1 rounded font-mono text-xs">{{first_name}}</span>! Are you looking to scale your personal brand or agency?
+            </div>
+<!-- Quick Reply Branches -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="relative flex items-center justify-between px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="font-label-sm text-label-sm font-semibold">1. Personal Brand</span>
+<span class="material-symbols-outlined text-xs text-[#2563eb]">east</span>
+<!-- Sub-port A -->
+<div class="absolute -right-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-[#2563eb]"></div>
+</div>
+</div>
+<div class="relative flex items-center justify-between px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="font-label-sm text-label-sm font-semibold">2. Agency / Client Work</span>
+<span class="material-symbols-outlined text-xs text-secondary-container">east</span>
+<!-- Sub-port B -->
+<div class="absolute -right-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- NODE 4: Ask Question (Email Capture Branch A) -->
+<div class="absolute left-[1200px] top-10 w-72 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all">
+<div class="h-2 w-full bg-[#2563eb] rounded-t-xl"></div>
+<!-- Port Connector Input -->
+<div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-[#2563eb]"></div>
+</div>
+<div class="p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-[#dbeafe] text-[#2563eb] flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Ask: Email Capture</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-[#dbeafe] text-[#2563eb]">Validated</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-1 text-on-surface">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">Store attribute:</span>
+<span class="font-mono text-xs bg-surface-container px-1 py-0.5 rounded">{{contact.email}}</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Auto-retry on invalid regex (1x)</span>
+</div>
+<div class="flex items-center justify-between text-outline text-xs pt-1">
+<span>Next: Sync to Kit / ActiveCamp</span>
+<span class="material-symbols-outlined text-sm">tune</span>
+</div>
+</div>
+<!-- Port Connector Output -->
+<div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-[#2563eb]"></div>
+</div>
+</div>
+<!-- NODE 5: Add Tag & Send Resource (Branch B) -->
+<div class="absolute left-[1200px] top-72 w-72 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all">
+<div class="h-2 w-full bg-secondary-container rounded-t-xl"></div>
+<!-- Port Connector Input -->
+<div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+</div>
+<div class="p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">loyalty</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Add Tag &amp; Resource</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">CRM</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">sell</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">"Lead - High Intent"</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-primary truncate">
+<span class="material-symbols-outlined text-sm">link</span>
+<span class="truncate">replyflow.com/guide/pdf</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-1">
+<span>Execution: Instant</span>
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom-Left Validation Pill & Zoom Controls -->
+<div class="absolute left-6 bottom-6 z-30 flex items-center gap-space-md">
+<!-- Validation Info Pill -->
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-surface-container-lowest shadow-md">
+<div class="w-2.5 h-2.5 rounded-full bg-[#15803d]"></div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">0 errors</span>
+<span class="text-outline text-xs">/</span>
+<span class="font-label-sm text-label-sm text-secondary-container flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-sm">info</span>
+            1 recommendation: Add fallback
+          </span>
+</div>
+<!-- Zoom & View Tools -->
+<div class="flex items-center rounded-xl bg-surface-container-lowest shadow-md p-1">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Zoom Out" type="button">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<span class="px-2 font-label-sm text-label-sm text-on-surface font-semibold select-none">100%</span>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Zoom In" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+<div class="w-px h-5 bg-surface-container-high mx-1"></div>
+<button class="px-2.5 h-8 rounded-lg flex items-center gap-1 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-label-sm text-label-sm font-semibold" title="Auto-layout Nodes" type="button">
+<span class="material-symbols-outlined text-base">auto_fix</span>
+<span>Auto-layout</span>
+</button>
+</div>
+</div>
+<!-- Mini-map Overlay (Bottom-Right Canvas) -->
+<div class="absolute right-6 bottom-6 z-20 hidden xl:flex flex-col w-44 h-28 rounded-xl bg-surface-container-lowest shadow-md p-2 overflow-hidden pointer-events-none opacity-80">
+<span class="font-label-sm text-label-sm text-outline font-semibold mb-1">Canvas Map</span>
+<div class="relative w-full flex-1 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="absolute top-2 left-2 w-7 h-4 rounded bg-primary/70"></div>
+<div class="absolute top-2 left-11 w-7 h-4 rounded bg-[#15803d]/70"></div>
+<div class="absolute top-5 left-20 w-7 h-5 rounded bg-primary-container/70"></div>
+<div class="absolute top-1 left-28 w-7 h-4 rounded bg-[#2563eb]/70"></div>
+<div class="absolute top-7 left-28 w-7 h-4 rounded bg-secondary-container/70"></div>
+<!-- Viewport boundary frame -->
+<div class="absolute inset-0.5 rounded border border-primary/40 bg-primary/5"></div>
+</div>
+</div>
+</main>
+<!-- Right Configuration Drawer (Node settings for selected 'Instagram Comment Trigger') -->
+<aside class="w-96 bg-surface-container-lowest flex flex-col z-20 shrink-0 shadow-sm overflow-y-auto">
+<!-- Drawer Header -->
+<div class="p-space-md flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">forum</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Comment Trigger</span>
+<span class="font-label-sm text-label-sm text-outline">Configuration Panel</span>
+</div>
+</div>
+<button class="p-1 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-space-lg">
+<!-- Setting: Target Post Selection -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between">
+<span>Target Instagram Post</span>
+<span class="text-primary font-label-sm text-label-sm cursor-pointer hover:underline">Change Post</span>
+</label>
+<!-- Selected Reel Mini-Card -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex items-center gap-3">
+<img class="w-14 h-16 rounded-lg object-cover shrink-0" data-alt="Vertical preview screenshot of an Instagram tech design reel video with glowing purple UI elements, high contrast gradient cover, professional creator aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtfp-b5Q-agcs19-gmMehuwHWD08Uo4xCKirvF7Q1Oop41Mw10wi4xkfkekPy4px-pBW9oKKMxL9aPyZ-RshLsSQsQyBVJw1Ss3Y7actifH2iKbKBqGqbXIoFpGbNrct0WW2wGR1vtpE37nmw1FjQmceJzJzT-Kq4-SnPq9YyJRPceZ9ZzOF71PfFN4MV_WGOgGAXJg4lxSDSSG7xnoqAMyUZuWDLw8waIUJxEKrl9KwIZnZL-TFE"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">2025 Growth Secrets</span>
+<span class="font-label-sm text-label-sm text-outline">Reel • Published 2d ago</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">32.4K views</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">1,890 comments</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Setting: Trigger Matching Condition -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Trigger Condition</span>
+<div class="flex flex-col gap-2">
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+<input checked="" class="mt-0.5 accent-primary h-4 w-4" name="trigger_cond" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Comments matching specific keywords</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Only triggers when matched comment text is entered</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="mt-0.5 accent-primary h-4 w-4" name="trigger_cond" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Any comment</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sends DM on every single comment received</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Setting: Keyword Tags -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Active Keywords</label>
+<span class="font-label-sm text-label-sm text-outline">Case-insensitive</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-wrap gap-1.5 items-center">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+              GUIDE
+              <span class="material-symbols-outlined text-xs hover:text-error cursor-pointer">close</span>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+              guide
+              <span class="material-symbols-outlined text-xs hover:text-error cursor-pointer">close</span>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+              Guide
+              <span class="material-symbols-outlined text-xs hover:text-error cursor-pointer">close</span>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+              send guide
+              <span class="material-symbols-outlined text-xs hover:text-error cursor-pointer">close</span>
+</span>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+              playbook
+              <span class="material-symbols-outlined text-xs hover:text-error cursor-pointer">close</span>
+</span>
+<input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder-outline focus:outline-none px-2 py-0.5 w-28" placeholder="+ Add keyword..." type="text"/>
+</div>
+</div>
+<!-- Setting: Public Reply Variants (Anti-Spam) -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Public Comment Responses</label>
+<span class="font-label-sm text-label-sm text-[#15803d] font-semibold">Anti-Spam Safe</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ReplyFlow alternates these replies publicly under user comments to maintain high Meta trust rank.</span>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+<span class="w-5 h-5 rounded-full bg-surface-container text-outline flex items-center justify-center font-label-sm text-label-sm font-bold">1</span>
+<input class="bg-transparent font-body-sm text-body-sm text-on-surface w-full focus:outline-none" type="text" value="Sent to your DMs! Check inbox 📩"/>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+<span class="w-5 h-5 rounded-full bg-surface-container text-outline flex items-center justify-center font-label-sm text-label-sm font-bold">2</span>
+<input class="bg-transparent font-body-sm text-body-sm text-on-surface w-full focus:outline-none" type="text" value="Just sent you the full access link via DM! ✨"/>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+<span class="w-5 h-5 rounded-full bg-surface-container text-outline flex items-center justify-center font-label-sm text-label-sm font-bold">3</span>
+<input class="bg-transparent font-body-sm text-body-sm text-on-surface w-full focus:outline-none" type="text" value="Sent it over! Let me know what you think 🙌"/>
+</div>
+</div>
+</div>
+<!-- Toggles: Rules & Safeties -->
+<div class="flex flex-col gap-3 pt-2">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">One reply per user per post</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Prevents repetitive triggers on multi-commenters</span>
+</div>
+<!-- Custom CSS Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container rounded-full peer peer-checked:bg-primary peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Auto-like user comment</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Increases engagement signal automatically</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container rounded-full peer peer-checked:bg-primary peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+</div>
+<!-- Live Simulation Preview Pill -->
+<div class="mt-2 p-space-md rounded-2xl bg-surface-container-low flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Instagram Direct Preview</span>
+<!-- Mock Phone Screen Preview -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-3 flex flex-col gap-2.5 shadow-sm">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-primary p-0.5">
+<div class="w-full h-full bg-surface-container-lowest rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">@aanya.designs</span>
+</div>
+<!-- Inbound user comment trigger simulated -->
+<div class="self-start max-w-[85%] px-3 py-1.5 rounded-2xl rounded-tl-sm bg-surface-container text-on-surface font-body-sm text-body-sm">
+              GUIDE please!!
+            </div>
+<!-- Outbound Bot Response -->
+<div class="self-end max-w-[85%] px-3 py-1.5 rounded-2xl rounded-tr-sm bg-primary text-on-primary font-body-sm text-body-sm shadow-sm">
+              Hey Aanya! Are you looking to scale your personal brand or agency?
+            </div>
+<!-- Outbound Quick Replies mockup -->
+<div class="flex flex-wrap gap-1 justify-end pt-1">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">Personal Brand</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">Agency / Client Work</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-space-md bg-surface-container-lowest flex items-center justify-between shrink-0 shadow-sm mt-auto">
+<button class="text-error font-label-md text-label-md hover:underline flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-base">delete</span>
+<span>Delete Node</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-[#4318c7] text-on-primary font-label-md text-label-md font-semibold transition-all" type="button">
+          Apply Changes
+        </button>
+</div>
+</aside>
+</div>
+</div>
+<script>
+  // Simple micro-interactions for panning effect demo
+  const workspace = document.getElementById('canvas-workspace');
+  let isDown = false;
+  let startX, startY, scrollLeft, scrollTop;
+
+  workspace.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.rounded-xl') || e.target.closest('button')) return;
+    isDown = true;
+    startX = e.pageX - workspace.offsetLeft;
+    startY = e.pageY - workspace.offsetTop;
+    scrollLeft = workspace.scrollLeft;
+    scrollTop = workspace.scrollTop;
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDown = false;
+  });
+
+  workspace.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - workspace.offsetLeft;
+    const y = e.pageY - workspace.offsetTop;
+    const walkX = (x - startX) * 1.2;
+    const walkY = (y - startY) * 1.2;
+    workspace.scrollLeft = scrollLeft - walkX;
+    workspace.scrollTop = scrollTop - walkY;
+  });
+</script></main></div></body></html>
