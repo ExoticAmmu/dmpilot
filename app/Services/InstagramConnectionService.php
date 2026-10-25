@@ -30,11 +30,28 @@ class InstagramConnectionService
     ) {}
 
     /**
+     * Resolve the configured Meta/Instagram App ID / Client ID.
+     */
+    public function getClientId(): ?string
+    {
+        $clientId = $this->settings->get('instagram_client_id')
+            ?: Config::get('services.instagram.client_id')
+            ?: Config::get('instagram.app_id');
+
+        return ! empty($clientId) ? (string) $clientId : null;
+    }
+
+    /**
      * Generate the OAuth authorization URL with signed state.
      */
     public function generateAuthorizeUrl(Workspace $workspace, User $user): string
     {
-        $clientId = $this->settings->get('instagram_client_id') ?: Config::get('services.instagram.client_id', '');
+        $clientId = $this->getClientId();
+
+        if (empty($clientId)) {
+            throw new \RuntimeException('Instagram App ID is missing. Please set INSTAGRAM_APP_ID (or INSTAGRAM_CLIENT_ID) in your .env file or admin settings before connecting.');
+        }
+
         $redirectUri = (string) Config::get('services.instagram.connect_redirect', route('app.instagram.callback'));
 
         $statePayload = Crypt::encryptString(json_encode([
@@ -47,6 +64,52 @@ class InstagramConnectionService
         $scope = implode(',', self::REQUIRED_SCOPES);
 
         return "https://www.instagram.com/oauth/authorize?enable_fb_login=0&force_authentication=1&client_id={$clientId}&redirect_uri=".urlencode($redirectUri).'&response_type=code&scope='.urlencode($scope).'&state='.urlencode($statePayload);
+    }
+
+    /**
+     * Connect a demo / sandbox Instagram professional account for testing and development.
+     */
+    public function connectDemoAccount(Workspace $workspace, User $user, ?string $username = null): InstagramAccount
+    {
+        $handle = $username ? ltrim($username, '@') : 'dmpilot_creator_'.rand(10, 99);
+        $igUserId = 'ig_demo_'.rand(100000000, 999999999);
+
+        $account = InstagramAccount::query()->updateOrCreate(
+            [
+                'workspace_id' => $workspace->id,
+                'username' => $handle,
+            ],
+            [
+                'user_id' => $user->id,
+                'facebook_page_id' => 'fb_demo_'.rand(100000000, 999999999),
+                'instagram_business_id' => $igUserId,
+                'ig_user_id' => $igUserId,
+                'name' => ucwords(str_replace('_', ' ', $handle)),
+                'account_type' => 'BUSINESS',
+                'followers_count' => rand(1500, 48000),
+                'profile_picture_url' => null,
+                'access_token' => 'demo_access_token_'.Str::random(32),
+                'token_expires_at' => now()->addDays(60),
+                'token_refreshed_at' => now(),
+                'scopes' => self::REQUIRED_SCOPES,
+                'subscribed_fields' => ['messages', 'messaging_postbacks', 'messaging_seen', 'comments', 'mentions'],
+                'status' => 'connected',
+                'is_active' => true,
+                'webhook_subscribed' => true,
+                'connected_by_user_id' => $user->id,
+                'connected_at' => now(),
+                'disconnected_at' => null,
+            ]
+        );
+
+        event(new InstagramAccountConnected($account));
+
+        activity('instagram')
+            ->performedOn($account)
+            ->causedBy($user)
+            ->log("Connected demo Instagram Professional account @{$account->username}");
+
+        return $account;
     }
 
     /**

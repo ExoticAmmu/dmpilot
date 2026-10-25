@@ -2,17 +2,17 @@
 import AdminLayout from '@/layouts/admin/AdminLayout.vue';
 
 withDefaults(
-    defineProps<{
-        noPadding?: boolean;
-    }>(),
-    {
-        noPadding: false,
-    }
+ defineProps<{
+ noPadding?: boolean;
+ }>(),
+ {
+ noPadding: false,
+ }
 );
 </script>
 
 <template>
-    <AdminLayout :no-padding="noPadding">
-        <slot />
-    </AdminLayout>
+ <AdminLayout :no-padding="noPadding">
+ <slot />
+ </AdminLayout>
 </template>

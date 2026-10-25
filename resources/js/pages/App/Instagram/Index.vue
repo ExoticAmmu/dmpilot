@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
-import { ShieldCheck, AlertCircle, Plus, Activity, Trash2, Send, CheckCircle2, RefreshCw } from '@lucide/vue';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { ShieldCheck, AlertCircle, Plus, Activity, Trash2, Send, CheckCircle2, RefreshCw, Sparkles, ExternalLink, Key } from '@lucide/vue';
 import InstagramIcon from '@/components/icons/InstagramIcon.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Button } from '@/components/ui/button';
@@ -24,9 +24,18 @@ interface Account {
 
 interface Props {
     accounts: Account[];
+    is_configured?: boolean;
+    client_id?: string | null;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), {
+    is_configured: false,
+    client_id: null,
+});
+
+const page = usePage();
+const flashStatus = computed(() => (page.props.flash as Record<string, unknown>)?.status as string | undefined);
+const instagramError = computed(() => (page.props.errors as Record<string, unknown>)?.instagram as string | undefined);
 
 // Simulator state
 const isSimulating = ref(false);
@@ -34,6 +43,19 @@ const simAccountId = ref<number | null>(props.accounts[0]?.id || null);
 const simType = ref<'message' | 'comment'>('message');
 const simText = ref('Hello, I am interested in your pricing!');
 const simSuccess = ref<string | null>(null);
+
+// Demo connection state
+const isConnectingDemo = ref(false);
+
+const connectDemo = (username?: string) => {
+    isConnectingDemo.value = true;
+    router.post('/app/instagram/connect-demo', { username }, {
+        preserveScroll: true,
+        onFinish: () => {
+            isConnectingDemo.value = false;
+        },
+    });
+};
 
 const runSimulation = () => {
     if (!simAccountId.value) return;
@@ -74,7 +96,7 @@ const disconnect = (account: Account) => {
 
         <div class="flex flex-1 flex-col gap-6 p-6">
             <!-- Header -->
-            <div class="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-6 shadow-xs md:flex-row md:items-center">
+            <div class="flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-6 md:flex-row md:items-center">
                 <div>
                     <div class="inline-flex items-center gap-2 rounded-full bg-pink-500/10 px-3 py-1 text-xs font-semibold text-pink-600 dark:text-pink-400">
                         <InstagramIcon class="h-3.5 w-3.5" />
@@ -88,14 +110,60 @@ const disconnect = (account: Account) => {
                     </p>
                 </div>
 
-                <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        @click="() => connectDemo()"
+                        :disabled="isConnectingDemo"
+                        class="gap-1.5 text-xs font-medium"
+                    >
+                        <Sparkles class="h-3.5 w-3.5 text-amber-500" />
+                        <span>{{ isConnectingDemo ? 'Connecting Demo...' : 'Connect Demo Sandbox' }}</span>
+                    </Button>
+
                     <a
                         href="/app/instagram/connect"
-                        class="inline-flex items-center gap-2 rounded-xl bg-pink-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-pink-700"
+                        class="inline-flex items-center gap-2 rounded-lg bg-pink-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-pink-700"
                     >
                         <Plus class="h-4 w-4" />
                         <span>Connect Professional Account</span>
                     </a>
+                </div>
+            </div>
+
+            <!-- Flash & Error Banners -->
+            <div v-if="flashStatus" class="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 class="h-4 w-4 shrink-0" />
+                <span>{{ flashStatus }}</span>
+            </div>
+
+            <div v-if="instagramError" class="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
+                <AlertCircle class="mt-0.5 h-4 w-4 shrink-0" />
+                <div class="flex-1">
+                    <p class="font-semibold">Unable to start Instagram authorization</p>
+                    <p class="mt-0.5 text-muted-foreground">{{ instagramError }}</p>
+                </div>
+            </div>
+
+            <!-- Setup Notice if Meta App ID not configured -->
+            <div v-if="!is_configured" class="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-xs">
+                <div class="flex items-start gap-3">
+                    <div class="rounded-md bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">
+                        <Key class="h-4 w-4" />
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-semibold text-foreground">Meta App Credentials Not Yet Set</h3>
+                            <span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">Local / Staging</span>
+                        </div>
+                        <p class="mt-1 text-muted-foreground">
+                            To connect a live Instagram account via Meta OAuth, add <code class="rounded bg-accent px-1.5 py-0.5 font-medium text-foreground">INSTAGRAM_APP_ID</code> and <code class="rounded bg-accent px-1.5 py-0.5 font-medium text-foreground">INSTAGRAM_APP_SECRET</code> to your <code class="rounded bg-accent px-1.5 py-0.5 font-medium text-foreground">.env</code> file.
+                        </p>
+                        <p class="mt-2 text-muted-foreground">
+                            For local development and testing, click <strong class="text-foreground">"Connect Demo Sandbox"</strong> above to instantly attach a test business account and begin creating flows, testing triggers, and viewing analytics.
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -104,7 +172,7 @@ const disconnect = (account: Account) => {
                 <div
                     v-for="account in accounts"
                     :key="account.id"
-                    class="flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-xs transition-all hover:border-pink-500/40"
+                    class="flex flex-col justify-between rounded-lg border border-border bg-card p-5 transition-all hover:border-pink-500/40"
                 >
                     <div>
                         <div class="flex items-start justify-between">
@@ -117,7 +185,7 @@ const disconnect = (account: Account) => {
                                 />
                                 <div
                                     v-else
-                                    class="flex h-12 w-12 items-center justify-center rounded-full bg-pink-500/10 text-pink-600 font-bold"
+                                    class="flex h-12 w-12 items-center justify-center rounded-full bg-pink-500/10 font-bold text-pink-600"
                                 >
                                     {{ account.username.substring(0, 2).toUpperCase() }}
                                 </div>
@@ -125,7 +193,7 @@ const disconnect = (account: Account) => {
                                 <div>
                                     <div class="flex items-center gap-2">
                                         <h2 class="text-base font-bold text-foreground">@{{ account.username }}</h2>
-                                        <span class="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold text-secondary-foreground uppercase">
+                                        <span class="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase text-secondary-foreground">
                                             {{ account.account_type }}
                                         </span>
                                     </div>
@@ -183,18 +251,29 @@ const disconnect = (account: Account) => {
             </div>
 
             <!-- Empty State -->
-            <div v-else class="rounded-2xl border border-dashed border-border p-12 text-center">
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-500/10 text-pink-600">
+            <div v-else class="rounded-lg border border-dashed border-border p-12 text-center">
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-lg bg-pink-500/10 text-pink-600">
                     <InstagramIcon class="h-7 w-7" />
                 </div>
                 <h3 class="mt-4 text-lg font-bold text-foreground">No Instagram Accounts Connected</h3>
                 <p class="mx-auto mt-2 max-w-sm text-xs text-muted-foreground">
                     Connect your Instagram Professional (Business or Creator) account to automate direct messages and post comments.
                 </p>
-                <div class="mt-6">
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        @click="() => connectDemo()"
+                        :disabled="isConnectingDemo"
+                        class="gap-1.5 text-xs font-medium"
+                    >
+                        <Sparkles class="h-3.5 w-3.5 text-amber-500" />
+                        <span>{{ isConnectingDemo ? 'Connecting Demo...' : 'Connect Demo Sandbox' }}</span>
+                    </Button>
+
                     <a
                         href="/app/instagram/connect"
-                        class="inline-flex items-center gap-2 rounded-xl bg-pink-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-pink-700"
+                        class="inline-flex items-center gap-2 rounded-lg bg-pink-600 px-4 py-2 text-xs font-semibold text-white hover:bg-pink-700"
                     >
                         <Plus class="h-4 w-4" />
                         <span>Connect Account</span>
@@ -203,7 +282,7 @@ const disconnect = (account: Account) => {
             </div>
 
             <!-- Webhook Simulator Card -->
-            <div v-if="accounts.length > 0" class="rounded-2xl border border-border bg-card p-6 shadow-xs">
+            <div v-if="accounts.length > 0" class="rounded-lg border border-border bg-card p-6">
                 <div class="flex items-center justify-between border-b border-border pb-4">
                     <div class="flex items-center gap-2.5">
                         <div class="rounded-lg bg-purple-500/10 p-2 text-purple-600 dark:text-purple-400">
@@ -226,7 +305,7 @@ const disconnect = (account: Account) => {
                         <select
                             id="sim-account"
                             v-model="simAccountId"
-                            class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-xs shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                            class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                         >
                             <option v-for="acc in accounts" :key="acc.id" :value="acc.id">
                                 @{{ acc.username }}
@@ -239,7 +318,7 @@ const disconnect = (account: Account) => {
                         <select
                             id="sim-type"
                             v-model="simType"
-                            class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-xs shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                            class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                         >
                             <option value="message">Direct Message (DM)</option>
                             <option value="comment">Post Comment</option>

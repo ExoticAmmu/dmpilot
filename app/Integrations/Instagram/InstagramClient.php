@@ -22,8 +22,13 @@ class InstagramClient implements InstagramClientInterface
         protected SettingsService $settings
     ) {
         $this->graphVersion = (string) Config::get('services.instagram.graph_version', 'v21.0');
-        $this->clientId = (string) ($this->settings->get('instagram_client_id') ?: Config::get('services.instagram.client_id', ''));
-        $this->clientSecret = (string) ($this->settings->get('instagram_client_secret') ?: Config::get('services.instagram.client_secret', ''));
+        $this->clientId = (string) ($this->settings->get('instagram_client_id')
+            ?: Config::get('services.instagram.client_id')
+            ?: Config::get('instagram.app_id'));
+
+        $this->clientSecret = (string) ($this->settings->get('instagram_client_secret')
+            ?: Config::get('services.instagram.client_secret')
+            ?: Config::get('instagram.app_secret'));
     }
 
     protected function http(): PendingRequest

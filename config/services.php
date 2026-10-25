@@ -50,9 +50,10 @@ return [
     ],
 
     'instagram' => [
-        'client_id' => env('INSTAGRAM_CLIENT_ID'),
-        'client_secret' => env('INSTAGRAM_CLIENT_SECRET'),
-        'redirect' => env('INSTAGRAM_REDIRECT_URI', env('APP_URL', 'https://dmpilot.test').'/auth/instagram/callback'),
+        'client_id' => env('INSTAGRAM_CLIENT_ID', env('INSTAGRAM_APP_ID')),
+        'client_secret' => env('INSTAGRAM_CLIENT_SECRET', env('INSTAGRAM_APP_SECRET')),
+        'redirect' => env('INSTAGRAM_REDIRECT_URI', env('APP_URL', 'https://dmpilot.test').'/app/instagram/callback'),
+        'connect_redirect' => env('APP_URL', 'https://dmpilot.test').'/app/instagram/callback',
         'enabled' => env('INSTAGRAM_LOGIN_ENABLED', true),
     ],
 

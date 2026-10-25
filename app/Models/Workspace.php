@@ -25,6 +25,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'branding',
     'settings',
     'status',
+    'plan',
+    'monthly_dm_limit',
+    'dms_sent_this_month',
+    'max_instagram_accounts',
+    'billing_cycle_reset_at',
+    'stripe_id',
+    'pm_type',
+    'pm_last_four',
+    'trial_ends_at',
 ])]
 class Workspace extends Model
 {
@@ -47,6 +56,8 @@ class Workspace extends Model
         return [
             'branding' => 'array',
             'settings' => 'array',
+            'billing_cycle_reset_at' => 'datetime',
+            'trial_ends_at' => 'datetime',
         ];
     }
 
@@ -117,6 +128,14 @@ class Workspace extends Model
     }
 
     /**
+     * @return HasManyThrough<AutomationLog, InstagramAccount, $this>
+     */
+    public function automationLogs(): HasManyThrough
+    {
+        return $this->hasManyThrough(AutomationLog::class, InstagramAccount::class);
+    }
+
+    /**
      * @return HasMany<Subscription, $this>
      */
     public function subscriptions(): HasMany
@@ -130,5 +149,39 @@ class Workspace extends Model
     public function activeSubscription(): HasOne
     {
         return $this->hasOne(Subscription::class)->where('status', 'active')->latestOfMany();
+    }
+
+    /**
+     * @return HasMany<Lead, $this>
+     */
+    public function leads(): HasMany
+    {
+        return $this->hasMany(Lead::class);
+    }
+
+    /**
+     * Atomic reservation: increments only if under the monthly limit.
+     */
+    public function reserveDm(): bool
+    {
+        return static::whereKey($this->id)
+            ->whereColumn('dms_sent_this_month', '<', 'monthly_dm_limit')
+            ->increment('dms_sent_this_month') === 1;
+    }
+
+    /**
+     * Release previously reserved DM quota upon permanent delivery failure.
+     */
+    public function releaseDm(): void
+    {
+        static::whereKey($this->id)->where('dms_sent_this_month', '>', 0)->decrement('dms_sent_this_month');
+    }
+
+    /**
+     * Check if workspace has available DM capacity.
+     */
+    public function canSendDm(): bool
+    {
+        return $this->dms_sent_this_month < $this->monthly_dm_limit;
     }
 }

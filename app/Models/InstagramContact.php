@@ -55,6 +55,15 @@ use Illuminate\Support\Carbon;
     'tags',
     'custom_fields',
     'is_blocked',
+    'follows_business',
+    'follow_checked_at',
+    'follow_check_attempts',
+    'opted_out',
+    'opted_out_at',
+    'awaiting',
+    'awaiting_automation_id',
+    'awaiting_expires_at',
+    'state',
 ])]
 class InstagramContact extends Model
 {
@@ -69,8 +78,15 @@ class InstagramContact extends Model
         return [
             'last_interaction_at' => 'datetime',
             'last_user_message_at' => 'datetime',
+            'follow_checked_at' => 'datetime',
+            'opted_out_at' => 'datetime',
+            'awaiting_expires_at' => 'datetime',
+            'follows_business' => 'boolean',
+            'opted_out' => 'boolean',
+            'follow_check_attempts' => 'integer',
             'tags' => 'array',
             'custom_fields' => 'array',
+            'state' => 'array',
             'is_blocked' => 'boolean',
         ];
     }
@@ -116,6 +132,30 @@ class InstagramContact extends Model
     }
 
     /**
+     * @return BelongsTo<Automation, $this>
+     */
+    public function awaitingAutomation(): BelongsTo
+    {
+        return $this->belongsTo(Automation::class, 'awaiting_automation_id');
+    }
+
+    /**
+     * @return HasMany<Lead, $this>
+     */
+    public function leads(): HasMany
+    {
+        return $this->hasMany(Lead::class, 'contact_id');
+    }
+
+    /**
+     * @return HasMany<AutomationLog, $this>
+     */
+    public function automationLogs(): HasMany
+    {
+        return $this->hasMany(AutomationLog::class, 'contact_id');
+    }
+
+    /**
      * Check if the contact has interacted within the Meta 24-hour messaging window.
      */
     public function isWithin24HourWindow(): bool
@@ -126,6 +166,6 @@ class InstagramContact extends Model
             return false;
         }
 
-        return $timestamp->isAfter(now()->subHours(24));
+        return $timestamp->isAfter(now()->subHours(config('instagram.limits.messaging_window_hours', 24)));
     }
 }

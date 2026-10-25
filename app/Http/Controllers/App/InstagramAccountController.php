@@ -7,7 +7,9 @@ namespace App\Http\Controllers\App;
 use App\Http\Controllers\Controller;
 use App\Models\InstagramAccount;
 use App\Models\WebhookEvent;
+use App\Services\Instagram\InstagramGraphService;
 use App\Services\InstagramConnectionService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -63,6 +65,8 @@ class InstagramAccountController extends Controller
 
         return Inertia::render('App/Instagram/Index', [
             'accounts' => $accounts,
+            'is_configured' => ! empty($this->connectionService->getClientId()),
+            'client_id' => $this->connectionService->getClientId(),
         ]);
     }
 
@@ -78,9 +82,39 @@ class InstagramAccountController extends Controller
             ]);
         }
 
-        $authUrl = $this->connectionService->generateAuthorizeUrl($workspace, $request->user());
+        try {
+            $authUrl = $this->connectionService->generateAuthorizeUrl($workspace, $request->user());
 
-        return redirect()->away($authUrl);
+            return redirect()->away($authUrl);
+        } catch (\RuntimeException $e) {
+            return redirect()->route('app.instagram.index')->withErrors([
+                'instagram' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * Connect a demo Instagram account for local testing and verification.
+     */
+    public function connectDemo(Request $request): RedirectResponse
+    {
+        $workspace = $request->user()->currentWorkspace();
+        if (! $workspace) {
+            return redirect()->route('app.dashboard')->withErrors([
+                'workspace' => 'No active workspace found.',
+            ]);
+        }
+
+        $account = $this->connectionService->connectDemoAccount(
+            $workspace,
+            $request->user(),
+            $request->input('username')
+        );
+
+        return redirect()->route('app.instagram.index')->with(
+            'status',
+            "Connected demo Instagram Professional account @{$account->username}! You can now build automations and test messages."
+        );
     }
 
     /**
@@ -165,5 +199,26 @@ class InstagramAccountController extends Controller
             ],
             'recent_webhooks' => $recentWebhooks,
         ]);
+    }
+
+    /**
+     * Get media items for post/reel picker.
+     */
+    public function media(InstagramAccount $account, Request $request, InstagramGraphService $graph): JsonResponse
+    {
+        $workspace = $request->user()->currentWorkspace();
+        if ($account->workspace_id !== $workspace?->id) {
+            abort(403);
+        }
+
+        try {
+            $limit = (int) $request->query('limit', 12);
+            $after = $request->query('after') ? (string) $request->query('after') : null;
+            $data = $graph->listMedia($account, $limit, $after);
+
+            return response()->json($data);
+        } catch (\Throwable $e) {
+            return response()->json(['error' => $e->getMessage(), 'data' => []], 200);
+        }
     }
 }

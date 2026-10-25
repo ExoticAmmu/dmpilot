@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToWorkspace;
+use App\Notifications\InstagramReauthRequired;
 use Database\Factories\InstagramAccountFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -51,6 +52,7 @@ use Illuminate\Support\Carbon;
     'facebook_user_id',
     'facebook_page_id',
     'ig_user_id',
+    'ig_scoped_id',
     'instagram_business_id',
     'name',
     'username',
@@ -63,9 +65,13 @@ use Illuminate\Support\Carbon;
     'scopes',
     'subscribed_fields',
     'is_active',
+    'needs_reauth',
     'status',
     'webhook_subscribed',
+    'is_webhook_subscribed',
     'last_webhook_at',
+    'last_error',
+    'last_error_at',
     'last_error_code',
     'last_error_message',
     'connected_by_user_id',
@@ -89,10 +95,13 @@ class InstagramAccount extends Model
             'token_expires_at' => 'datetime',
             'token_refreshed_at' => 'datetime',
             'last_webhook_at' => 'datetime',
+            'last_error_at' => 'datetime',
             'connected_at' => 'datetime',
             'disconnected_at' => 'datetime',
             'is_active' => 'boolean',
+            'needs_reauth' => 'boolean',
             'webhook_subscribed' => 'boolean',
+            'is_webhook_subscribed' => 'boolean',
             'scopes' => 'array',
             'subscribed_fields' => 'array',
             'metadata' => 'array',
@@ -165,11 +174,42 @@ class InstagramAccount extends Model
     }
 
     /**
+     * @return HasMany<AutomationLog, $this>
+     */
+    public function automationLogs(): HasMany
+    {
+        return $this->hasMany(AutomationLog::class);
+    }
+
+    /**
+     * @return HasMany<Lead, $this>
+     */
+    public function leads(): HasMany
+    {
+        return $this->hasMany(Lead::class);
+    }
+
+    /**
+     * Mark this account as needing user re-authentication and notify workspace owner.
+     */
+    public function markNeedsReauth(string $reason): void
+    {
+        $this->update([
+            'needs_reauth' => true,
+            'status' => 'needs_reconnect',
+            'last_error' => mb_substr($reason, 0, 500),
+            'last_error_at' => now(),
+        ]);
+
+        $this->workspace?->owner?->notify(new InstagramReauthRequired($this));
+    }
+
+    /**
      * Check if account is in connected state and active.
      */
     public function isConnected(): bool
     {
-        return $this->is_active && $this->status === 'connected';
+        return $this->is_active && ! $this->needs_reauth && $this->status === 'connected';
     }
 
     /**
@@ -177,6 +217,6 @@ class InstagramAccount extends Model
      */
     public function needsReconnect(): bool
     {
-        return $this->status === 'needs_reconnect' || ($this->token_expires_at && $this->token_expires_at->isPast());
+        return $this->needs_reauth || $this->status === 'needs_reconnect' || ($this->token_expires_at && $this->token_expires_at->isPast());
     }
 }

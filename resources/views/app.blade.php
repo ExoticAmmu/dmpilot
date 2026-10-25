@@ -1,36 +1,37 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {{-- Always light mode --}}
-        <script>
-            document.documentElement.classList.remove('dark');
-            try {
-                localStorage.removeItem('appearance');
-            } catch (e) {}
-        </script>
+ {{-- Always light mode --}}
+ <script>
+ document.documentElement.classList.remove('dark');
+ try {
+ localStorage.removeItem('appearance');
+ } catch (e) {}
+ </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
-        <style>
-            html {
-                background-color: #FFFFFF;
-            }
-        </style>
+ {{-- Inline style to set the HTML background color and font based on our theme in app.css --}}
+ <style>
+ html, body {
+ background-color: #FFFFFF;
+ font-family: 'Inter', sans-serif !important;
+ }
+ </style>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+ <link rel="icon" href="/favicon.ico" sizes="any">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+ <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-        @fonts
+ @fonts
 
-        @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
-        <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
-        </x-inertia::head>
-    </head>
-    <body class="font-sans antialiased">
-        <x-inertia::app />
-    </body>
+ @vite(['resources/css/app.css', 'resources/js/app.ts',"resources/js/pages/{$page['component']}.vue"])
+ <x-inertia::head>
+ <title>{{ config('app.name', 'Laravel') }}</title>
+ </x-inertia::head>
+ </head>
+ <body class="font-sans antialiased">
+ <x-inertia::app />
+ </body>
 </html>

@@ -3,19 +3,19 @@ import AppShell from '@/layouts/AppShell.vue';
 import type { BreadcrumbItem } from '@/types';
 
 withDefaults(
-    defineProps<{
-        breadcrumbs?: BreadcrumbItem[];
-        noPadding?: boolean;
-    }>(),
-    {
-        breadcrumbs: () => [],
-        noPadding: false,
-    }
+ defineProps<{
+ breadcrumbs?: BreadcrumbItem[];
+ noPadding?: boolean;
+ }>(),
+ {
+ breadcrumbs: () => [],
+ noPadding: false,
+ }
 );
 </script>
 
 <template>
-    <AppShell :no-padding="noPadding">
-        <slot />
-    </AppShell>
+ <AppShell :no-padding="noPadding">
+ <slot />
+ </AppShell>
 </template>
